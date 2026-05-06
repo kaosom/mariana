@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariana · 20 Años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400;1,9..144,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    :root {
+      --cream:      #f4f0e6;
+      --cream-dark: #ede7d7;
+      --brown:      #2b2318;
+      --brown-mid:  #5c4f40;
+      --brown-lt:   #a0907e;
+      --white:      #fefdf9;
+      --gold:       #c9a96e;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: 'Jost', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ──────────────────────────────────── */
+    .nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      height: 60px;
+      padding: 0 1.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav.nav-hidden {
+      transform: translateY(-100%);
+    }
+    .nav.scrolled {
+      background: rgba(244,240,230,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(43,35,24,0.07);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-style: italic; font-weight: 300; font-size: 1.15rem;
+      color: #fff; transition: color 0.4s;
+    }
+    .nav.scrolled .nav-logo { color: var(--brown); }
+    .nav-links { display:none; gap:2rem; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 400; letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.3s;
+    }
+    .nav.scrolled .nav-links a { color: var(--brown-mid); }
+    .nav-links a:hover { color: var(--gold) !important; }
+    @media(min-width:600px){ .nav-links{ display:flex; } }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 1.5rem 3.5rem;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      /* ★ REEMPLAZA ESTA URL CON TU FOTO HERO */
+      background: url('https://photos.app.goo.gl/hEpPxBWU1HpQimrS9') center/cover no-repeat;
+      animation: zoomBg 10s ease-out forwards;
+    }
+    .hero-bg::after {
+      content:'';
+      position: absolute; inset:0;
+      background: linear-gradient(to top, rgba(20,14,8,.62) 0%, rgba(20,14,8,.18) 55%, transparent 100%);
+    }
+    @keyframes zoomBg {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1); }
+    }
+    .hero-content {
+      position: relative; z-index:2;
+      animation: heroUp 1.4s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes heroUp {
+      from { opacity:0; transform:translateY(28px); }
+      to   { opacity:1; transform:none; }
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight:400; letter-spacing:0.22em;
+      text-transform: uppercase; color: rgba(255,255,255,.68);
+      margin-bottom: 0.55rem;
+    }
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-style: italic; font-weight: 300;
+      font-size: clamp(4.8rem, 20vw, 8rem);
+      color: #fff; line-height: 0.9; letter-spacing: -0.03em;
+    }
+    .hero-scroll {
+      position: absolute; bottom:2rem; right:1.5rem; z-index:2;
+      display: flex; align-items: center; gap:0.7rem;
+      font-size: 0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+      color: rgba(255,255,255,.5);
+      animation: heroUp 1.8s .35s cubic-bezier(.22,1,.36,1) both;
+    }
+    .hero-line { width:32px; height:1px; background:rgba(255,255,255,.35); }
+
+    /* ── GALLERY CAROUSEL ────────────────────────── */
+    .gallery-wrap {
+      padding: 6rem 0;
+      background: var(--white);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .swiper {
+      width: 100%;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      /* Fade effect at the edges */
+      -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    }
+
+    .swiper-wrapper {
+      transition-timing-function: linear !important;
+    }
+
+    .swiper-slide {
+      background-position: center;
+      background-size: cover;
+      width: 200px;
+      height: 280px;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.6s ease;
+      filter: grayscale(0.3) brightness(0.8);
+      transform: scale(0.85);
+    }
+
+    .swiper-slide-active {
+      filter: grayscale(0) brightness(1);
+      transform: scale(1.15) !important;
+      z-index: 10;
+      box-shadow: 0 20px 40px rgba(43,35,24,0.15);
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 600px) {
+      .swiper-slide {
+        width: 110px; /* Smaller to fit ~5 in periphery */
+        height: 160px;
+      }
+      .gallery-wrap {
+        padding: 3rem 0;
+      }
+    }
+
+    /* ── STORY ───────────────────────────────────── */
+    .story-section { background: var(--cream); padding-top: 3.5rem; }
+
+    /* "nuestra historia" sticky heading */
+    .story-head {
+      position: sticky; top:0; z-index:10;
+      background: var(--cream);
+      padding: 1rem 1.25rem 0.5rem;
+    }
+    .story-heading {
+      font-family: 'Fraunces', serif;
+      font-style: italic; font-weight:300;
+      font-size: clamp(3.2rem, 13vw, 6.5rem);
+      line-height:1; letter-spacing:-0.03em;
+      color: var(--brown);
+    }
+
+    /* Chapters container */
+    .chapters-wrap {
+      padding: 0 1.25rem 5rem;
+    }
+
+    /* Individual chapter */
+    .chapter {
+      margin-bottom: 4.5rem;
+      opacity:0; transform:translateY(16px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .chapter.vis { opacity:1; transform:none; }
+
+    .ch-label {
+      font-size:0.68rem; font-weight:500; letter-spacing:0.22em;
+      text-transform:uppercase; color:var(--brown-lt); margin-bottom:0.5rem;
+    }
+    .ch-title {
+      font-family:'Fraunces', serif; font-weight:400;
+      font-size: clamp(1.45rem,5vw,2rem);
+      line-height:1.22; margin-bottom:0.9rem; color:var(--brown);
+    }
+    .ch-text {
+      font-size:0.98rem; font-weight:300; line-height:1.9;
+      color:var(--brown-mid); max-width:520px;
+    }
+
+    /* ── POLAROID STACK (mobile) ─────────────────── */
+    .pol-stack {
+      position:relative; height:300px; margin-top:2.2rem;
+    }
+    .pol {
+      position:absolute;
+      background:var(--white);
+      padding: 9px 9px 34px;
+      box-shadow: 0 6px 22px rgba(43,35,24,.13), 0 1px 4px rgba(43,35,24,.07);
+      border-radius:2px;
+      width: min(220px, 65vw);
+      aspect-ratio:3/4;
+      opacity:0;
+      transform: translateY(22px) rotate(var(--r, -2deg));
+      transition: opacity .55s cubic-bezier(.22,1,.36,1),
+                  transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    .pol.vis {
+      opacity:1; transform: translateY(0) rotate(var(--r, -2deg));
+    }
+    .pol img { width:100%; height:calc(100% - 26px); object-fit:cover; display:block; background:var(--cream-dark); }
+    .pol span {
+      position:absolute; bottom:7px; left:0; right:0;
+      text-align:center; font-size:0.74rem; font-weight:300;
+      font-style:italic; color:var(--brown-lt);
+    }
+    /* offsets for stack feel */
+    .pol:nth-child(1){ --r:-3deg;   left:0;   top:0;   z-index:1; transition-delay:.05s; }
+    .pol:nth-child(2){ --r: 1.8deg; left:22px;top:18px;z-index:2; transition-delay:.22s; }
+    .pol:nth-child(3){ --r:-1.2deg; left:44px;top:8px; z-index:3; transition-delay:.38s; }
+
+    /* ── SCROLL-STORY CHAPTER (Chapter 1) ────────── */
+    .scroll-section {
+      height: 400vh; /* Long scroll to drive animation */
+      position: relative;
+    }
+    .sticky-chapter {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .chapter {
+      transition: filter 0.8s ease, opacity 0.8s ease, transform 0.8s ease;
+    }
+    .chapter.blur-out {
+      filter: blur(12px);
+      opacity: 0.3;
+      transform: scale(0.95);
+    }
+    .reveal-text {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      max-width: 650px;
+      color: rgba(43, 35, 24, 0.15); /* Faint base color */
+    }
+    .reveal-word {
+      display: inline-block;
+      margin-right: 0.3em;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .reveal-word.active {
+      color: var(--brown);
+    }
+    .reveal-stack {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .reveal-pol {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(100px) rotate(var(--r, 0deg)) scale(0.6);
+      transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+      width: clamp(240px, 65vw, 360px);
+      background: white;
+      padding: 12px 12px 45px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+      pointer-events: auto;
+    }
+    .reveal-pol.active {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--r, 0deg)) scale(1);
+    }
+    .reveal-pol img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+    .reveal-pol span {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.7rem;
+      font-style: italic;
+      color: var(--brown-lt);
+    }
+
+    /* ── DESKTOP TWO-COLUMN STORY ────────────────── */
+    @media(min-width:860px){
+      .chapters-wrap {
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 4.5rem;
+        max-width:1100px; margin:0 auto;
+        padding: 0 3rem 6rem;
+        align-items:start;
+      }
+      .chapter { grid-column:1; margin-bottom:9rem; }
+      .pol-stack { display:none; }
+
+      /* Sticky photo column */
+      .sticky-photos {
+        grid-column:2; grid-row:1/99;
+        position:sticky; top:130px;
+        height:calc(100vh - 180px);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .d-stack { position:relative; width:260px; height:330px; }
+      .d-stack .pol { width:230px; }
+      
+      /* Chapter 1 bypass desktop grid */
+      .scroll-section { grid-column: 1 / -1; }
+      .sticky-photos { display: none; } /* No longer needed with new effects */
+    }
+
+    @media(max-width:859px){ .sticky-photos{display:none;} }
+
+    /* ── COUNTER ─────────────────────────────────── */
+    .counter-sec {
+      background: var(--brown);
+      padding: 5rem 1.5rem;
+      text-align:center;
+    }
+    .c-eye {
+      font-size:0.7rem; font-weight:400; letter-spacing:0.22em;
+      text-transform:uppercase; color:rgba(255,255,255,.35);
+      margin-bottom:1.8rem;
+    }
+    .c-date {
+      font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+      font-size: clamp(2.4rem,10vw,5rem);
+      color:var(--white); line-height:1; letter-spacing:-0.02em;
+      margin-bottom:3rem;
+    }
+    .c-grid {
+      display:grid; grid-template-columns:repeat(2,1fr);
+      gap:1.8rem 1.5rem; max-width:420px; margin:0 auto;
+    }
+    @media(min-width:520px){ .c-grid{ grid-template-columns:repeat(4,1fr); max-width:600px; } }
+    .c-num {
+      font-family:'Fraunces', serif; font-weight:300;
+      font-size:clamp(2.4rem,8vw,3.5rem);
+      color:var(--gold); line-height:1; margin-bottom:0.35rem;
+    }
+    .c-lbl {
+      font-size:0.68rem; font-weight:400; letter-spacing:0.18em;
+      text-transform:uppercase; color:rgba(255,255,255,.3);
+    }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    .footer {
+      padding:2.5rem 1.5rem; text-align:center;
+      background:var(--cream);
+      border-top:1px solid rgba(43,35,24,.07);
+    }
+    .f-title {
+      font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+      font-size:1.5rem; color:var(--brown); margin-bottom:0.4rem;
+    }
+    .f-sub { font-size:0.8rem; font-weight:300; color:var(--brown-lt); }
+
+    /* ── LIGHTBOX ────────────────────────────────── */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(43,35,24,0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 2rem;
+    }
+    .lightbox.active {
+      opacity: 1; pointer-events: auto;
+    }
+    .lightbox-img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      transform: scale(0.9);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .lightbox.active .lightbox-img {
+      transform: scale(1);
+    }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2rem;
+      color: white; font-size: 2rem; cursor: pointer;
+      opacity: 0.6; transition: opacity 0.3s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+    
+    img { cursor: zoom-in; }
+    .nav img, .footer img, .reveal-pol img { cursor: pointer; } /* override specific if needed */
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">m.</div>
+  <div class="nav-links">
+    <a href="#gallery">momentos</a>
+    <a href="#story">nuestra historia</a>
+    <a href="#counter">el viaje</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">para mi hermanita</p>
+    <h1 class="hero-title">Mariana</h1>
+  </div>
+  <div class="hero-scroll">
+    <span class="hero-line"></span>
+    <span>scroll to explore</span>
+  </div>
+</section>
+
+<!-- ── GALLERY CAROUSEL ── -->
+<section class="gallery-wrap" id="gallery">
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper" id="moments-wrapper">
+      <!-- Inyectado por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── STORY ── -->
+<section class="story-section" id="story">
+
+  <div class="story-head">
+    <h2 class="story-heading">nuestra historia</h2>
+  </div>
+
+  <div class="chapters-wrap">
+
+    <!-- CAPÍTULO 1 CON EFECTO PARALLAX -->
+    <div class="scroll-section" id="cap1-trigger">
+      <div class="sticky-chapter">
+        <article class="chapter" style="opacity:1; transform:none; margin:0;">
+          <p class="ch-label">capítulo uno</p>
+          <h3 class="ch-title">el día que llegaste</h3>
+          <p class="ch-text reveal-text" id="reveal-text">
+            Yo no entendía muy bien lo que pasaba ese día. Solo sé que de repente
+            había algo nuevo en casa: algo pequeño, ruidoso, que todos cargaban con
+            muchísimo cuidado. Eras tú. Y desde ese primer momento, sin que nadie me
+            lo explicara, sentí que algo importante acababa de empezar. La casa cambió
+            de temperatura cuando llegaste. Se llenó de algo que antes no estaba.
+          </p>
+        </article>
+        
+        <div class="reveal-stack" data-chapter="cap1">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPÍTULO 2 -->
+    <div class="scroll-section">
+      <div class="sticky-chapter">
+        <article class="chapter" style="opacity:1; transform:none; margin:0;">
+          <p class="ch-label">capítulo dos</p>
+          <h3 class="ch-title">peleas, secretos y algo que no tiene nombre</h3>
+          <p class="ch-text reveal-text">
+            Crecimos peleando por cosas ridículas. El control, la pelota de basquet, el último
+            pedazo de algo, quién tenía razón aunque ninguno la tuviera. Pero también
+            crecimos con una complicidad que no necesitaba palabras. Ese idioma
+            privado de los hermanos: una mirada que lo dice todo, una risa por un
+            chiste que nadie más entendería. Guardamos juntos cosas que nunca le
+            contaríamos a nadie más. Eso no se olvida.
+          </p>
+        </article>
+        <div class="reveal-stack" data-chapter="cap2">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPÍTULO 3 -->
+    <div class="scroll-section">
+      <div class="sticky-chapter">
+        <article class="chapter" style="opacity:1; transform:none; margin:0;">
+          <p class="ch-label">capítulo tres</p>
+          <h3 class="ch-title">cuando dejé de verte como la chica chica</h3>
+          <p class="ch-text reveal-text">
+            No sé exactamente en qué momento pasó. Un día eras mi hermanita chica
+            y al siguiente ya eras una persona que me sorprendía. Que tenía sus
+            propias ideas, sus propias convicciones, su propia manera de ver el mundo.
+            Me di cuenta de que no solo te quería porque eres mi hermana. Te admiraba.
+            Por cómo afrontas las cosas. Por la fuerza que tienes aunque no siempre
+            la veas tú misma.
+          </p>
+        </article>
+        <div class="reveal-stack" data-chapter="cap3">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPÍTULO 4 -->
+    <div class="scroll-section">
+      <div class="sticky-chapter">
+        <article class="chapter" style="opacity:1; transform:none; margin:0;">
+          <p class="ch-label">capítulo cuatro</p>
+          <h3 class="ch-title">hoy, con veinte años y toda la vida adelante</h3>
+          <p class="ch-text reveal-text">
+            Hoy cumples veinte años. Y yo podría escribirte mil cosas bonitas, pero
+            lo más honesto que puedo decirte es esto: eres una de las personas más
+            importantes en mi vida. No por obligación, no por accidente. Sino porque
+            tú, Mariana, eres alguien extraordinario. Me alegra inmensamente haber
+            crecido a tu lado, verte convertirte en quien eres. Esto apenas empieza.
+            Y va a ser increíble.
+            Siempre recuerdalo "El lobo que alimentes es el que crece".
+          </p>
+        </article>
+        <div class="reveal-stack" data-chapter="cap4">
+          <!-- Inyectado por JS -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .chapters-wrap -->
+</section>
+
+<!-- ── COUNTER ── -->
+<section class="counter-sec" id="counter">
+  <p class="c-eye">ella ha vivido exactamente</p>
+  <p class="c-date">7 de mayo, 2006</p>
+  <div class="c-grid">
+    <div><div class="c-num" id="cD">0</div><div class="c-lbl">Días</div></div>
+    <div><div class="c-num" id="cH">0</div><div class="c-lbl">Horas</div></div>
+    <div><div class="c-num" id="cM">0</div><div class="c-lbl">Minutos</div></div>
+    <div><div class="c-num" id="cS">0</div><div class="c-lbl">Segundos</div></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <p class="f-title">Feliz cumpleaños, Mariana.</p>
+  <p class="f-sub">Con todo mi cariño · 7 de mayo, 2026</p>
+</footer>
+
+<script>
+  /* ── CONFIGURACIÓN DE FOTOS ── */
+  const FOTOS = {
+    // Foto de portada
+    hero: 'https://static.wixstatic.com/media/d3e348_1f0a3a8506b5456f82ca7bb3f39f1270~mv2.jpg',
+    
+    // Carrusel del principio (Se llena automáticamente de los capítulos)
+    momentos: [],
+    
+    // Fotos de los capítulos
+    cap1: [
+      { src: 'https://static.wixstatic.com/media/d3e348_4971eb19274444c69d533856208dadc0~mv2.webp', cap: 'el comienzo' },
+      { src: 'https://static.wixstatic.com/media/d3e348_f3c3b89e804c45db95be615c7c0df499~mv2.webp', cap: 'nuestro corazón' },
+      { src: 'https://static.wixstatic.com/media/d3e348_80470d36b30e41339b5c64f153ad4994~mv2.webp', cap: 'primeros días' },
+      { src: 'https://static.wixstatic.com/media/d3e348_61d61042c10d436a9c3fbb80265c65b1~mv2.webp', cap: 'en familia' },
+      { src: 'https://static.wixstatic.com/media/d3e348_72bfa2497df344ccbdfcbb1f7760b69e~mv2.webp', cap: 'creciendo' }
+    ],
+    cap2: [
+      { src: 'https://static.wixstatic.com/media/d3e348_8bb94075ee014be68d3e38dabfe293d3~mv2.webp', cap: 'infancia' },
+      { src: 'https://static.wixstatic.com/media/d3e348_e78116f1e4cf428c8a4bc2e03b446080~mv2.webp', cap: 'nuestro mundo' },
+      { src: 'https://static.wixstatic.com/media/d3e348_69f84dbacf294965b0d85609344c0db5~mv2.webp', cap: 'siempre enojada' },
+      { src: 'https://static.wixstatic.com/media/d3e348_e27893406c73406c94c755ea9e40358b~mv2.webp', cap: 'travesuras' },
+      { src: 'https://static.wixstatic.com/media/d3e348_04871d4a6d9945a5a1e8ecdabe3ac333~mv2.jpg', cap: 'siempre unidos' }
+    ],
+    cap3: [
+      { src: 'https://static.wixstatic.com/media/d3e348_7518a74822ce4597808c44b555fab902~mv2.webp', cap: 'creciendo' },
+      { src: 'https://static.wixstatic.com/media/d3e348_27051406e9bb44c8bd990b7961d0d7a4~mv2.jpg', cap: 'tu mundo' },
+      { src: 'https://static.wixstatic.com/media/d3e348_d68bca5b765d491fbdb37749f3d4024b~mv2.webp', cap: 'siempre tú' },
+      { src: 'https://static.wixstatic.com/media/d3e348_acd3ccbe2a024533b571b8b53e8585f0~mv2.webp', cap: 'esencia' },
+      { src: 'https://static.wixstatic.com/media/d3e348_256439d034464b049f8871b778a200fd~mv2.webp', cap: 'admiración' }
+    ],
+    cap4: [
+      { src: 'https://static.wixstatic.com/media/d3e348_29457b764dd145ba8cf6a679cd856ec2~mv2.webp', cap: 'ahora' },
+      { src: 'https://static.wixstatic.com/media/d3e348_4046cd4c1c3b488aaef421833de3e29e~mv2.webp', cap: 'lo que viene' },
+      { src: 'https://static.wixstatic.com/media/d3e348_3300f7ba7ebd46adbbb37579f62eaf38~mv2.webp', cap: 'futuro' },
+      { src: 'https://static.wixstatic.com/media/d3e348_1bd16886a02d4bea966505b5bf2cce48~mv2.webp', cap: 'sueños' },
+      { src: 'https://static.wixstatic.com/media/d3e348_4046cd4c1c3b488aaef421833de3e29e~mv2.webp', cap: 'veinte años' }
+    ]
+  };
+
+  /* ── INYECCIÓN DINÁMICA ── */
+  function inyectarFotos() {
+    // 1. Hero
+    const heroBg = document.querySelector('.hero-bg');
+    if(heroBg) heroBg.style.backgroundImage = `url('${FOTOS.hero}')`;
+
+    // 2. Momentos (Carrusel Aleatorio)
+    const momentsWrapper = document.getElementById('moments-wrapper');
+    if(momentsWrapper) {
+      // Recolectamos todas las fotos de los capítulos
+      const todasLasFotos = [
+        ...FOTOS.cap1, ...FOTOS.cap2, ...FOTOS.cap3, ...FOTOS.cap4
+      ].map(f => f.src).filter(src => src && src !== '');
+      
+      // Mezclamos y tomamos 10 fotos aleatorias (o todas si hay menos)
+      const aleatorias = todasLasFotos.sort(() => 0.5 - Math.random()).slice(0, 10);
+      
+      momentsWrapper.innerHTML = aleatorias.map(url => `
+        <div class="swiper-slide"><img src="${url}" loading="lazy"></div>
+      `).join('');
+    }
+
+    // 3. Capítulos
+    const rots = [-6, 4, -3, 5, -2, 2, -5, 6, -4, 3]; // Variedad de rotaciones
+    document.querySelectorAll('.reveal-stack').forEach(stack => {
+      const capKey = stack.dataset.chapter;
+      const data = FOTOS[capKey];
+      if(data) {
+        stack.innerHTML = data.map((item, i) => `
+          <div class="reveal-pol" style="--r: ${rots[i % rots.length]}deg; z-index:${i+1};">
+            <img src="${item.src}" alt="">
+            <span>${item.cap}</span>
+          </div>
+        `).join('');
+      }
+    });
+  }
+  inyectarFotos();
+
+  /* ── Navbar & Auto-hide ────────── */
+  const nav = document.getElementById('nav');
+  let lastScroll = 0;
+  
+  addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    nav.classList.toggle('scrolled', currentScroll > 50);
+    
+    // Auto-hide
+    if (currentScroll > lastScroll && currentScroll > 120) {
+      nav.classList.add('nav-hidden');
+    } else {
+      nav.classList.remove('nav-hidden');
+    }
+    lastScroll = currentScroll;
+  }, {passive:true});
+
+  /* ── Lightbox Logic ────────────── */
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = `<span class="lightbox-close">&times;</span><img src="" class="lightbox-img">`;
+  document.body.appendChild(lightbox);
+
+  const lbImg = lightbox.querySelector('.lightbox-img');
+  const lbClose = lightbox.querySelector('.lightbox-close');
+
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('click', () => {
+      lbImg.src = img.src;
+      lightbox.classList.add('active');
+    });
+  });
+
+  const closeLB = () => lightbox.classList.remove('active');
+  lbClose.addEventListener('click', closeLB);
+  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLB(); });
+
+  /* ── Counter ────────────────────── */
+  const birth = new Date(2006, 4, 7);
+  function tick(){
+    const d = Date.now() - birth;
+    document.getElementById('cD').textContent = Math.floor(d/86400000).toLocaleString('es');
+    document.getElementById('cH').textContent = Math.floor((d%86400000)/3600000);
+    document.getElementById('cM').textContent = Math.floor((d%3600000)/60000);
+    document.getElementById('cS').textContent = Math.floor((d%60000)/1000);
+  }
+  tick(); setInterval(tick,1000);
+</script>
+
+<!-- Swiper.js JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    effect: "coverflow",
+    grabCursor: true,
+    centeredSlides: true,
+    slidesPerView: "auto",
+    loop: true,
+    autoplay: {
+      delay: 0,
+      disableOnInteraction: false,
+    },
+    speed: 4000,
+    coverflowEffect: {
+      rotate: 0,
+      stretch: -20,
+      depth: 100,
+      modifier: 2.5,
+      slideShadows: false,
+    },
+  });
+
+  /* ── Universal Scroll Story Logic ── */
+  const scrollSections = document.querySelectorAll('.scroll-section');
+  
+  scrollSections.forEach(section => {
+    const revealText = section.querySelector('.reveal-text');
+    const pols = section.querySelectorAll('.reveal-pol');
+    
+    // Split text into words
+    const words = revealText.innerText.split(' ').map(word => {
+      return `<span class="reveal-word">${word}</span>`;
+    }).join(' ');
+    revealText.innerHTML = words;
+    
+    const wordSpans = revealText.querySelectorAll('.reveal-word');
+
+    window.addEventListener('scroll', () => {
+      const rect = section.getBoundingClientRect();
+      const viewHeight = window.innerHeight;
+      
+      let progress = ( -rect.top ) / ( rect.height - viewHeight );
+      progress = Math.max(0, Math.min(1, progress));
+
+      // Phase 1: Word-by-word Reveal (0% to 50%)
+      const textPhase = 0.5;
+      const textProgress = Math.min(1, progress / textPhase);
+      const wordsToLight = Math.floor(textProgress * wordSpans.length);
+      
+      wordSpans.forEach((span, i) => {
+        if (i < wordsToLight) span.classList.add('active');
+        else span.classList.remove('active');
+      });
+
+      // Phase 2: Sequential Image Reveal (50% to 100%)
+      const imgPhaseStart = 0.55;
+      const imgPhaseEnd = 1.0;
+      const imgProgress = Math.max(0, (progress - imgPhaseStart) / (imgPhaseEnd - imgPhaseStart));
+      
+      // Blur text when images start to appear
+      const chapterEl = section.querySelector('.chapter');
+      if (imgProgress > 0.05) {
+        chapterEl.classList.add('blur-out');
+      } else {
+        chapterEl.classList.remove('blur-out');
+      }
+
+      pols.forEach((pol, i) => {
+        const threshold = i / pols.length;
+        if (imgProgress > threshold) pol.classList.add('active');
+        else pol.classList.remove('active');
+      });
+    });
+  });
+
+  /* ── Generic reveal (for elements outside scroll-sections) ── */
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('vis'); });
+  },{threshold:.1});
+  document.querySelectorAll('.chapter:not(.reveal-text), .g-cell, .g-main').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
